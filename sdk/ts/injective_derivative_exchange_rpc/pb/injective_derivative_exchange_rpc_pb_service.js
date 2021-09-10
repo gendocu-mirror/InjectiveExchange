@@ -84,6 +84,15 @@ InjectiveDerivativeExchangeRPC.LiquidablePositions = {
   responseType: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.LiquidablePositionsResponse
 };
 
+InjectiveDerivativeExchangeRPC.FundingPayments = {
+  methodName: "FundingPayments",
+  service: InjectiveDerivativeExchangeRPC,
+  requestStream: false,
+  responseStream: false,
+  requestType: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsRequest,
+  responseType: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsResponse
+};
+
 InjectiveDerivativeExchangeRPC.StreamPositions = {
   methodName: "StreamPositions",
   service: InjectiveDerivativeExchangeRPC,
@@ -383,6 +392,37 @@ InjectiveDerivativeExchangeRPCClient.prototype.liquidablePositions = function li
     callback = arguments[1];
   }
   var client = grpc.unary(InjectiveDerivativeExchangeRPC.LiquidablePositions, {
+    request: requestMessage,
+    host: this.serviceHost,
+    metadata: metadata,
+    transport: this.options.transport,
+    debug: this.options.debug,
+    onEnd: function (response) {
+      if (callback) {
+        if (response.status !== grpc.Code.OK) {
+          var err = new Error(response.statusMessage);
+          err.code = response.status;
+          err.metadata = response.trailers;
+          callback(err, null);
+        } else {
+          callback(null, response.message);
+        }
+      }
+    }
+  });
+  return {
+    cancel: function () {
+      callback = null;
+      client.close();
+    }
+  };
+};
+
+InjectiveDerivativeExchangeRPCClient.prototype.fundingPayments = function fundingPayments(requestMessage, metadata, callback) {
+  if (arguments.length === 2) {
+    callback = arguments[1];
+  }
+  var client = grpc.unary(InjectiveDerivativeExchangeRPC.FundingPayments, {
     request: requestMessage,
     host: this.serviceHost,
     metadata: metadata,

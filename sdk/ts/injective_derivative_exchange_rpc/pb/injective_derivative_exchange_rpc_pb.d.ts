@@ -787,6 +787,84 @@ export namespace LiquidablePositionsResponse {
   }
 }
 
+export class FundingPaymentsRequest extends jspb.Message {
+  getSubaccountId(): string;
+  setSubaccountId(value: string): void;
+
+  getMarketId(): string;
+  setMarketId(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FundingPaymentsRequest.AsObject;
+  static toObject(includeInstance: boolean, msg: FundingPaymentsRequest): FundingPaymentsRequest.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FundingPaymentsRequest, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FundingPaymentsRequest;
+  static deserializeBinaryFromReader(message: FundingPaymentsRequest, reader: jspb.BinaryReader): FundingPaymentsRequest;
+}
+
+export namespace FundingPaymentsRequest {
+  export type AsObject = {
+    subaccountId: string,
+    marketId: string,
+  }
+}
+
+export class FundingPaymentsResponse extends jspb.Message {
+  clearPaymentsList(): void;
+  getPaymentsList(): Array<FundingPayment>;
+  setPaymentsList(value: Array<FundingPayment>): void;
+  addPayments(value?: FundingPayment, index?: number): FundingPayment;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FundingPaymentsResponse.AsObject;
+  static toObject(includeInstance: boolean, msg: FundingPaymentsResponse): FundingPaymentsResponse.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FundingPaymentsResponse, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FundingPaymentsResponse;
+  static deserializeBinaryFromReader(message: FundingPaymentsResponse, reader: jspb.BinaryReader): FundingPaymentsResponse;
+}
+
+export namespace FundingPaymentsResponse {
+  export type AsObject = {
+    paymentsList: Array<FundingPayment.AsObject>,
+  }
+}
+
+export class FundingPayment extends jspb.Message {
+  getMarketId(): string;
+  setMarketId(value: string): void;
+
+  getSubaccountId(): string;
+  setSubaccountId(value: string): void;
+
+  getAmount(): string;
+  setAmount(value: string): void;
+
+  getTimestamp(): number;
+  setTimestamp(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): FundingPayment.AsObject;
+  static toObject(includeInstance: boolean, msg: FundingPayment): FundingPayment.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: FundingPayment, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): FundingPayment;
+  static deserializeBinaryFromReader(message: FundingPayment, reader: jspb.BinaryReader): FundingPayment;
+}
+
+export namespace FundingPayment {
+  export type AsObject = {
+    marketId: string,
+    subaccountId: string,
+    amount: string,
+    timestamp: number,
+  }
+}
+
 export class StreamPositionsRequest extends jspb.Message {
   getSubaccountId(): string;
   setSubaccountId(value: string): void;

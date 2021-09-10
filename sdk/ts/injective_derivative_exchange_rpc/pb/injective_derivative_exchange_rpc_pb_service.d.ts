@@ -78,6 +78,15 @@ type InjectiveDerivativeExchangeRPCLiquidablePositions = {
   readonly responseType: typeof injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.LiquidablePositionsResponse;
 };
 
+type InjectiveDerivativeExchangeRPCFundingPayments = {
+  readonly methodName: string;
+  readonly service: typeof InjectiveDerivativeExchangeRPC;
+  readonly requestStream: false;
+  readonly responseStream: false;
+  readonly requestType: typeof injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsRequest;
+  readonly responseType: typeof injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsResponse;
+};
+
 type InjectiveDerivativeExchangeRPCStreamPositions = {
   readonly methodName: string;
   readonly service: typeof InjectiveDerivativeExchangeRPC;
@@ -142,6 +151,7 @@ export class InjectiveDerivativeExchangeRPC {
   static readonly Orders: InjectiveDerivativeExchangeRPCOrders;
   static readonly Positions: InjectiveDerivativeExchangeRPCPositions;
   static readonly LiquidablePositions: InjectiveDerivativeExchangeRPCLiquidablePositions;
+  static readonly FundingPayments: InjectiveDerivativeExchangeRPCFundingPayments;
   static readonly StreamPositions: InjectiveDerivativeExchangeRPCStreamPositions;
   static readonly StreamOrders: InjectiveDerivativeExchangeRPCStreamOrders;
   static readonly Trades: InjectiveDerivativeExchangeRPCTrades;
@@ -237,6 +247,15 @@ export class InjectiveDerivativeExchangeRPCClient {
   liquidablePositions(
     requestMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.LiquidablePositionsRequest,
     callback: (error: ServiceError|null, responseMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.LiquidablePositionsResponse|null) => void
+  ): UnaryResponse;
+  fundingPayments(
+    requestMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsRequest,
+    metadata: grpc.Metadata,
+    callback: (error: ServiceError|null, responseMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsResponse|null) => void
+  ): UnaryResponse;
+  fundingPayments(
+    requestMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsRequest,
+    callback: (error: ServiceError|null, responseMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.FundingPaymentsResponse|null) => void
   ): UnaryResponse;
   streamPositions(requestMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.StreamPositionsRequest, metadata?: grpc.Metadata): ResponseStream<injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.StreamPositionsResponse>;
   streamOrders(requestMessage: injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.StreamOrdersRequest, metadata?: grpc.Metadata): ResponseStream<injective_derivative_exchange_rpc_pb_injective_derivative_exchange_rpc_pb.StreamOrdersResponse>;
